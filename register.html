@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registration Form | Lamela Deutschweg Institute</title>
+<meta name="description" content="Register for German classes at Lamela Deutschweg Institute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&family=Poppins:wght@500;600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="brand" href="index.html" aria-label="Lamela Deutschweg Institute home">
+    <img src="images/logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fallback',textContent:'LDI'}))">
+    <span class="lockup">
+      <span class="wm"><span>LAMELA</span><span>DEUTSCH<em>WEG</em></span></span>
+      <span class="inst">INSTITUTE</span>
+      <span class="tl">Deine Sprache. Deine Weg. Deine <em>Zukunft.</em></span>
+    </span>
+  </a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  <nav id="menu">
+    <a href="index.html#services">Services</a><a href="index.html#levels">Levels</a><a href="index.html#about">About us</a><a href="index.html#faq">FAQ</a>
+    <a class="btn btn-sm" href="register.html">Register</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head" style="--img:url(images/Register\ Today\ at\ Lamela\ Deutschweg\ Institute.png);--g:linear-gradient(135deg,#000,#D8182A)">
+    <h1>Registration Form</h1>
+    <p class="sub">Choose your course, time and payment. We will contact you to confirm your seat.</p>
+  </section>
+
+  <div class="regpage">
+    <div>
+      <form id="form" novalidate>
+        <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+        <h3 class="fs-title"><b>1</b>Your details</h3>
+        <label>Full name <input name="name" type="text" autocomplete="name" placeholder="Your full name" required></label>
+        <div class="two">
+          <label>Email <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+          <label>Phone number <input name="phone" type="tel" autocomplete="tel" placeholder="+250 7XX XXX XXX" required></label>
+        </div>
+        <fieldset class="grp"><legend>Gender <i>*</i></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="gender" value="Male"><span>Male</span></label>
+            <label class="choice"><input type="radio" name="gender" value="Female"><span>Female</span></label>
+            <label class="choice"><input type="radio" name="gender" value="Prefer not to say"><span>Prefer not to say</span></label>
+          </div>
+        </fieldset>
+
+        <h3 class="fs-title"><b>2</b>Your course</h3>
+        <fieldset class="grp"><legend>Knowledge of German Language <i>*</i></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="knowledge" value="None"><span>None</span></label>
+            <label class="choice"><input type="radio" name="knowledge" value="Basic"><span>Basic</span></label>
+            <label class="choice"><input type="radio" name="knowledge" value="Intermediate"><span>Intermediate</span></label>
+            <label class="choice"><input type="radio" name="knowledge" value="Advanced"><span>Advanced</span></label>
+            <label class="choice"><input type="radio" name="knowledge" value="Native"><span>Native</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="grp"><legend>Registering for <i>*</i></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="course" value="A1"><span>A1</span></label>
+            <label class="choice"><input type="radio" name="course" value="A2"><span>A2</span></label>
+            <label class="choice"><input type="radio" name="course" value="B1"><span>B1</span></label>
+            <label class="choice"><input type="radio" name="course" value="B2"><span>B2</span></label>
+            <label class="choice"><input type="radio" name="course" value="Exam Preparation"><span>Exam Preparation</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="grp"><legend>Time Session <i>*</i></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="session" value="Morning 8-10 AM"><span>Morning<small>8-10 AM</small></span></label>
+            <label class="choice"><input type="radio" name="session" value="Day 10 AM-12 PM"><span>Day<small>10 AM-12 PM</small></span></label>
+            <label class="choice"><input type="radio" name="session" value="Evening 6-8 PM"><span>Evening<small>6-8 PM</small></span></label>
+            <label class="choice"><input type="radio" name="session" value="Weekend 9 AM- Evening"><span>Weekend<small>9 AM-12 PM</small></span></label>
+            <label class="choice"><input type="radio" name="session" value="Online"><span>Online<small>Live from anywhere</small></span></label>
+          </div>
+        </fieldset>
+
+        <h3 class="fs-title"><b>3</b>Payment</h3>
+        <fieldset class="grp"><legend>Payment mode <i>*</i></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="paymode" value="Full installment"><span>Full installment<small>Pay for your chosen level</small></span></label>
+            <label class="choice"><input type="radio" name="paymode" value="Pay 3 levels (500,000 Rwf)"><span>Pay 3 levels<small>400,000 Rwf</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="grp"><legend>Payment via <i>*</i></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="paymethod" value="Cash"><span>Cash</span></label>
+            <label class="choice"><input type="radio" name="paymethod" value="Momo"><span>Momo</span></label>
+            <label class="choice"><input type="radio" name="paymethod" value="Bank a/c"><span>Bank a/c</span></label>
+          </div>
+        </fieldset>
+
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Register</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+
+      
+    </div>
+
+    <aside class="side">
+      <div class="panel accent">
+        <h3>Your registration</h3>
+        <ul class="sum">
+          <li><span>Name</span><b data-s="name">-</b></li>
+          <li><span>Course</span><b data-s="course">-</b></li>
+          <li><span>Time</span><b data-s="session">-</b></li>
+          <li><span>Payment mode</span><b data-s="paymode">-</b></li>
+          <li><span>Payment via</span><b data-s="paymethod">-</b></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>What happens next</h3>
+        <ol class="next-list">
+          <li>We review your registration.</li>
+          <li>We contact you to confirm your class and payment.</li>
+          <li>You start your lessons.</li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="flag"><i></i><i></i><i></i></div>
+  <p>+250 781 425 954 · Kicukiro-Sonatube, near Godiyari, KK 241 St</p>
+  <p>© 2026 Lamela Deutschweg Institute. All rights reserved.</p>
+</footer>
+<div class="welcome" id="done" role="dialog" aria-modal="true" aria-labelledby="doneTitle" tabindex="-1" hidden>
+  <div class="welcome-card">
+   <video
+    id="welcomeVideo"
+    muted
+    playsinline
+    controls
+    preload="auto"
+>
+    <source src="images/videos/welcome.mp4" type="video/mp4">
+</video>
+    <button class="x" id="closeWelcome" aria-label="Close">×</button>
+    <div class="welcome-text">
+      <h2 id="doneTitle">Welcome to Lamela Deutschweg</h2>
+      <p class="soon">We will contact you soon.</p>
+      <p class="who">Thank you, <b id="doneName"></b>. Your reference:</p>
+      <div class="ref" id="ref"></div>
+      <a class="btn" href="index.html">Back to home</a>
+    </div>
+  </div>
+</div>
+
+<script src="register.js"></script>
+</body>
+</html>
