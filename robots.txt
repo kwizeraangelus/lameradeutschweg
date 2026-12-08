@@ -3,3 +3,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://lameladeutschweg.com/sitemap.xml
+
