@@ -1,9 +1,9 @@
 /* ---- Settings: change these ---- */
 const EMAILJS = {
-  publicKey: "yuIcXJkaYkHixOvqs",         // EmailJS > Account > General > Public Key
-  serviceId: "service_gycz9ca",         // EmailJS > Email Services > Service ID
-  templateId: "template_j8evl0u",        // template that emails the school (emailjs-templates/admin-notification.html)
-  confirmTemplateId: "template_mx7wycr" // optionals: template that emails the student (emailjs-templates/student-confirmation.html)
+  publicKey: "",         // EmailJS > Account > General > Public Key
+  serviceId: "",         // EmailJS > Email Services > Service ID
+  templateId: "",        // template that emails the school (emailjs-templates/admin-notification.html)
+  confirmTemplateId: ""  // optional: template that emails the student (emailjs-templates/student-confirmation.html)
 };
 const WHATSAPP_NUMBER = "250781425954"; // fallback used while EmailJS is not set up
 
@@ -55,45 +55,58 @@ form.addEventListener("focusin", () => setDim(true));
 form.addEventListener("focusout", e => { if (!form.contains(e.relatedTarget) && !form.matches(":hover")) setDim(false); });
 
 /* Welcome video page */
-const welcome = $("#done");
-const vid = $("#welcomeVideo");
-
+const welcome = $("#done"), vid = $("#welcomeVideo");
 function openWelcome() {
-    welcome.hidden = false;
-    document.body.style.overflow = "hidden";
-
-    if (vid) {
-        vid.currentTime = 0;
-
-        vid.play()
-            .then(() => {
-                console.log("Welcome video is playing.");
-            })
-            .catch(error => {
-                console.error("Welcome video error:", error);
-            });
-    }
-
-    welcome.focus();
+  welcome.hidden = false;
+  document.body.style.overflow = "hidden";
+  if (vid) { vid.currentTime = 0; if (!matchMedia("(prefers-reduced-motion: reduce)").matches) vid.play().catch(() => {}); }
+  welcome.focus();
 }
-
-function closeWelcome() {
-    welcome.hidden = true;
-    document.body.style.overflow = "";
-
-    if (vid) {
-        vid.pause();
-        vid.currentTime = 0;
-    }
-}
-
+function closeWelcome() { welcome.hidden = true; document.body.style.overflow = ""; if (vid) vid.pause(); }
 $("#closeWelcome").addEventListener("click", closeWelcome);
+addEventListener("keydown", e => { if (e.key === "Escape" && !welcome.hidden) closeWelcome(); });
 
-addEventListener("keydown", e => {
-    if (e.key === "Escape" && !welcome.hidden) {
-        closeWelcome();
-    }
+/* Step-by-step form on phones (all sections show at once on larger screens) */
+const steps = $$(".step", form), backBtn = $("#back"), nextBtn = $("#next"), submitBtn = $("button[type=submit]", form), count = $("#stepCount");
+const titles = ["Your details", "Your course", "Payment"];
+const phone = matchMedia("(max-width: 700px)");
+let cur = 1;
+function goStep(n, scroll) {
+  cur = Math.min(Math.max(n, 1), steps.length);
+  steps.forEach((s, i) => s.classList.toggle("on", i + 1 === cur));
+  count.textContent = `Step ${cur} of ${steps.length}: ${titles[cur - 1]}`;
+  backBtn.hidden = !phone.matches || cur === 1;
+  nextBtn.hidden = !phone.matches || cur === steps.length;
+  submitBtn.hidden = phone.matches && cur !== steps.length;
+  if (scroll) form.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function stepOk(stepEl) {
+  let ok = true;
+  const checks = { name: v => v.length > 1, email: v => /^\S+@\S+\.\S+$/.test(v), phone: v => v.replace(/\D/g, "").length >= 9 };
+  $$("input[type=text],input[type=email],input[type=tel]", stepEl).forEach(f => {
+    f.classList.remove("invalid");
+    if (checks[f.name] && !checks[f.name](f.value.trim())) { void f.offsetWidth; f.classList.add("invalid"); ok = false; }
+  });
+  $$(".grp", stepEl).forEach(g => {
+    g.classList.remove("invalid");
+    if (!get($("input", g).name)) { void g.offsetWidth; g.classList.add("invalid"); ok = false; }
+  });
+  return ok;
+}
+nextBtn.addEventListener("click", () => {
+  status.className = "status"; status.textContent = "";
+  if (stepOk(steps[cur - 1])) { goStep(cur + 1, true); return; }
+  status.textContent = "Please complete this step to continue.";
+  status.classList.add("err");
+  $(".invalid", steps[cur - 1]).scrollIntoView({ behavior: "smooth", block: "center" });
 });
+backBtn.addEventListener("click", () => { status.textContent = ""; goStep(cur - 1, true); });
+form.addEventListener("keydown", e => { // Enter moves to the next step instead of submitting early
+  if (e.key === "Enter" && phone.matches && cur < steps.length && e.target.tagName === "INPUT") { e.preventDefault(); nextBtn.click(); }
+});
+function applyMode() { form.classList.toggle("wiz", phone.matches); goStep(cur); }
+phone.addEventListener("change", applyMode);
+applyMode();
 
 /* Submit */
 form.addEventListener("submit", async e => {
@@ -114,13 +127,15 @@ form.addEventListener("submit", async e => {
   if (!ok) {
     status.textContent = "Some answers are missing or incorrect. Please check the highlighted fields.";
     status.classList.add("err");
-    ($(".invalid") || form).scrollIntoView({ behavior: "smooth", block: "center" });
+    const bad = $(".invalid");
+    if (bad && bad.closest(".step")) goStep(+bad.closest(".step").dataset.step);
+    (bad || form).scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
 
   const btn = $("button[type=submit]", form);
   const d = {
-    reference: "LDI-" + Math.random().toString(36).slice(2, 7).toUpperCase(),
+    reference: "LDW-" + Math.random().toString(36).slice(2, 7).toUpperCase(),
     name: get("name"), email: get("email"), phone: get("phone"), gender: get("gender"),
     knowledge: get("knowledge"), course: get("course"), session: get("session"),
     paymode: get("paymode"), paymethod: get("paymethod")
@@ -159,7 +174,7 @@ form.addEventListener("submit", async e => {
     }
     $("#doneName").textContent = d.name.split(" ")[0];
     $("#ref").textContent = d.reference;
-    form.reset(); refresh(); setDim(false);
+    form.reset(); refresh(); setDim(false); goStep(1);
     btn.disabled = false; btn.textContent = "Register";
     openWelcome();
   } catch {

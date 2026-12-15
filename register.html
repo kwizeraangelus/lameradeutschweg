@@ -1,18 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Register for German Classes in Kigali | Lamela Deutschweg Institute</title>
-<meta name="description" content="Register online for German A1, A2, B1, B2 or exam preparation at Lamela Deutschweg Institute in Kicukiro, Kigali. Choose your level, time session and payment method.">
-<link rel="canonical" href="https://www.lameladeutschweg.com/register.html">
-<meta name="theme-color" content="#D8182A">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Lamela Deutschweg Institute">
-<meta property="og:title" content="Register for German Classes in Kigali | Lamela Deutschweg Institute">
-<meta property="og:description" content="Choose your German level, time session and payment method. Register online in two minutes.">
-<meta property="og:url" content="https://www.lameladeutschweg.com/register.html">
-<meta property="og:image" content="https://www.lameladeutschweg.com/images/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registration Form | Lamela Deutschweg Institute</title>
+<meta name="description" content="Register for German classes at Lamela Deutschweg Institute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&family=Poppins:wght@500;600;800&display=swap" rel="stylesheet">
 <link rel="icon" href="images/logo.png">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -43,6 +38,8 @@
     <div>
       <form id="form" novalidate>
         <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+        <p class="step-count" id="stepCount"></p>
+        <div class="step on" data-step="1">
 
         <h3 class="fs-title"><b>1</b>Your details</h3>
         <label>Full name <input name="name" type="text" autocomplete="name" placeholder="Your full name" required></label>
@@ -58,6 +55,8 @@
           </div>
         </fieldset>
 
+        </div>
+        <div class="step" data-step="2">
         <h3 class="fs-title"><b>2</b>Your course</h3>
         <fieldset class="grp"><legend>Knowledge of German Language <i>*</i></legend>
           <div class="choices">
@@ -70,29 +69,32 @@
         </fieldset>
         <fieldset class="grp"><legend>Registering for <i>*</i></legend>
           <div class="choices">
-            <label class="choice"><input type="radio" name="course" value="A1"><span>A1</span></label>
-            <label class="choice"><input type="radio" name="course" value="A2"><span>A2</span></label>
-            <label class="choice"><input type="radio" name="course" value="B1"><span>B1</span></label>
-            <label class="choice"><input type="radio" name="course" value="B2"><span>B2</span></label>
-            <label class="choice"><input type="radio" name="course" value="Exam Preparation"><span>Exam Preparation</span></label>
+            <label class="choice"><input type="radio" name="course" value="A1"><span>A1<small>Beginner</small></span></label>
+            <label class="choice"><input type="radio" name="course" value="A2"><span>A2<small>Elementary</small></span></label>
+            <label class="choice"><input type="radio" name="course" value="B1"><span>B1<small>Intermediate</small></span></label>
+            <label class="choice"><input type="radio" name="course" value="B2"><span>B2<small>Upper intermediate</small></span></label>
+            <label class="choice"><input type="radio" name="course" value="Exam Preparation"><span>Exam Preparation<small>Goethe, TestDaF</small></span></label>
           </div>
         </fieldset>
         <fieldset class="grp"><legend>Time Session <i>*</i></legend>
           <div class="choices">
             <label class="choice"><input type="radio" name="session" value="Morning 8-10 AM"><span>Morning<small>8-10 AM</small></span></label>
             <label class="choice"><input type="radio" name="session" value="Day 10 AM-12 PM"><span>Day<small>10 AM-12 PM</small></span></label>
-            <label class="choice"><input type="radio" name="session" value="Evening 18-22 PM"><span>Evening<small>18 PM-22 PM</small></span></label>
-            <label class="choice"><input type="radio" name="session" value="Weekend 9 AM- Evening"><span>Weekend<small>9 AM- evening </small></span></label>
-            <label class="choice"><input type="radio" name="session" value="afternoon"><span>afternoon<small>14 PM-17 PM</small></span></label>
+            <label class="choice"><input type="radio" name="session" value="Evening 18 PM-22 PM"><span>Evening<small>18 PM-22 PM</small></span></label>
+            <label class="choice"><input type="radio" name="session" value="Weekend 9 AM-Evening"><span>Weekend<small>9 AM- Evening</small></span></label>
+            <label class="choice"><input type="radio" name="session" value="afternoon 14 PM-17 PM"><span>afternoon<small>14 PM-17 PM</small></span></label>
             <label class="choice"><input type="radio" name="session" value="Online"><span>Online<small>Live from anywhere</small></span></label>
           </div>
         </fieldset>
 
+        </div>
+        <div class="step" data-step="3">
         <h3 class="fs-title"><b>3</b>Payment</h3>
         <fieldset class="grp"><legend>Payment mode <i>*</i></legend>
           <div class="choices">
             <label class="choice"><input type="radio" name="paymode" value="Full installment"><span>Full installment<small>Pay for your chosen level</small></span></label>
             <label class="choice"><input type="radio" name="paymode" value="Pay 3 levels (400,000 Rwf)"><span>Pay 3 levels<small>400,000 Rwf</small></span></label>
+            <label class="choice"><input type="radio" name="paymode" value="Pay 4 levels (500,000 Rwf)"><span>Pay 4 levels<small>500,000 Rwf</small></span></label>
           </div>
         </fieldset>
         <fieldset class="grp"><legend>Payment via <i>*</i></legend>
@@ -103,8 +105,13 @@
           </div>
         </fieldset>
 
+        </div>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn" type="submit">Register</button>
+        <div class="wnav">
+          <button class="btn btn-ghost" type="button" id="back" hidden>Back</button>
+          <button class="btn" type="button" id="next" hidden>Next</button>
+          <button class="btn" type="submit">Register</button>
+        </div>
         <p class="status" id="status" role="status"></p>
       </form>
 
@@ -141,15 +148,7 @@
 </footer>
 <div class="welcome" id="done" role="dialog" aria-modal="true" aria-labelledby="doneTitle" tabindex="-1" hidden>
   <div class="welcome-card">
-   <video
-    id="welcomeVideo"
-    muted
-    playsinline
-    controls
-    preload="auto"
->
-    <source src="images/videos/welcome.mp4" type="video/mp4">
-</video>
+    <video id="welcomeVideo" muted playsinline preload="auto"><source src="videos/welcome.mp4" type="video/mp4" onerror="this.closest('.welcome-card').classList.add('novideo')"></video>
     <button class="x" id="closeWelcome" aria-label="Close">×</button>
     <div class="welcome-text">
       <h2 id="doneTitle">Welcome to Lamela Deutschweg</h2>
